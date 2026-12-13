@@ -116,6 +116,21 @@ public class UserRepository : IUserRepository
         return true;
     }
 
+    public async Task<bool> RemoveAvatar(int id)
+    {
+        var user = await _context.Users
+            .Include(u => u.Avatars)
+            .FirstOrDefaultAsync(u => u.Id == id);
+        if (user is null) return false;
+
+        var avatar = user.Avatars.FirstOrDefault(r => r.IsActive == true);
+        if (avatar is null) return false;
+
+        _context.Avatars.Remove(avatar);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
     public async Task<string?> ChangeBanner(int id, string picLink)
     {
         var user = await _context.Users.FindAsync(id);

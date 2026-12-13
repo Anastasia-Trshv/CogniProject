@@ -110,6 +110,23 @@ namespace Cogni.Controllers
         }
 
         /// <summary>
+        /// Удаляет текущий аватар
+        /// </summary>
+        [Authorize]
+        [HttpDelete]
+        public async Task<ActionResult> RemoveAvatar()
+        {
+            if (User.GetUserId() is not int id) return Unauthorized();
+
+            bool removed = await _userService.RemoveAvatar(id);
+            if (!removed) return NotFound(new {
+                error = "Активный аватар не найден"
+            });
+
+            return NoContent();
+        }
+
+        /// <summary>
         /// Меняет текущий баннер на новый
         /// </summary>
         /// <remarks>Нужно в теле сообщения отправить файл(Key = Picture, multipart/form-data). Поддерживаются форматы JPEG/JPG, PNG, GIF, BMP, TIFF, SVG, WebP, HEIF/HEIC, ICO, RAW.</remarks>

@@ -36,6 +36,11 @@ public class UserService : IUserService
         return null;
     }
 
+    public async Task<bool> RemoveAvatar(int id)
+    {
+        return await _userRepository.RemoveAvatar(id);
+    }
+
     public async Task<string?> ChangeBanner(int id, IFormFile picture)
     {
         var uploadRes = await _imageService.UploadImage(picture);

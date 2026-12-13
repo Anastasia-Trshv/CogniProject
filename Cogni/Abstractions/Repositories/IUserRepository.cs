@@ -11,6 +11,7 @@ public interface IUserRepository
     Task<bool> CheckUser(string login);//проверка существования пользователя с таким логином
     Task SetMbtiType(int userid, int mbtiId);//установить результаты теста или изменить тип MBTY
     Task<bool> ChangeAvatar(int id,string picLink);//изменить автарарку
+    Task<bool> RemoveAvatar(int id);
     Task<string?> ChangeBanner(int id, string picLink);//изменить баннер на странице пользователя
     Task<bool> RemoveBanner(int id); // удалить баннер
     Task<bool> ChangeName(int id, string name, string surname);//изменить имя
